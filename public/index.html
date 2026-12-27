@@ -102,15 +102,33 @@ button:focus-visible,input:focus-visible{outline-color:var(--focus)}
 .brand-mark{flex-shrink:0}
 .pwa-tools{min-width:0}
 .theme-toggle{position:fixed;z-index:50;top:calc(14px + env(safe-area-inset-top,0px));right:calc(22px + env(safe-area-inset-right,0px));width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--input-border);background:var(--theme-button);color:var(--theme-button-ink);box-shadow:var(--theme-shadow);padding:0;transition:background .18s ease,transform .18s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.theme-toggle svg{width:23px;height:23px;grid-area:1/1}
-.theme-toggle .theme-sun{display:none}
-:root[data-theme="dark"] .theme-toggle .theme-sun{display:block}
-:root[data-theme="dark"] .theme-toggle .theme-moon{display:none}
+/* A mesma figura SVG passa por um eclipse: o disco e a máscara se movem,
+   enquanto os raios se recolhem e giram. Não há troca instantânea de ícones. */
+.theme-toggle .theme-icon{width:24px;height:24px;grid-area:1/1;overflow:visible}
+.theme-disc,.theme-rays{transform-box:view-box;transform-origin:12px 12px}
+.theme-disc{transform:scale(1);transition:transform var(--icon-duration) var(--theme-ease)}
+.theme-cutout{transform:translate(4.6px,-4.4px);transition:transform var(--icon-duration) var(--theme-ease)}
+.theme-rays{opacity:0;transform:rotate(-65deg) scale(.52);transition:transform var(--icon-duration) var(--theme-ease),opacity .32s ease}
+:root[data-theme="dark"] .theme-disc{transform:scale(.57)}
+:root[data-theme="dark"] .theme-cutout{transform:translate(15px,-15px)}
+:root[data-theme="dark"] .theme-rays{opacity:1;transform:rotate(0deg) scale(1)}
+/* Animações de cor limitadas à interface externa aos cartões. */
+:root{--theme-duration:440ms;--icon-duration:560ms;--theme-ease:cubic-bezier(.22,.61,.36,1)}
+:is(body,header,.brand,.brand-mark,.count,.heading h1,.heading p,.toolbar,.tab,.search,.search svg,.search input,.group h2,.number,.face-status,.face-status strong,.help,.empty,.empty h2,footer,.pwa-status,.pwa-install-dialog,.pwa-install-dialog p){
+  transition:background-color var(--theme-duration) var(--theme-ease),color var(--theme-duration) var(--theme-ease),border-color var(--theme-duration) var(--theme-ease),outline-color var(--theme-duration) var(--theme-ease);
+}
+.search input::placeholder{transition:color var(--theme-duration) var(--theme-ease)}
+.pwa-install-dialog::backdrop{transition:background-color var(--theme-duration) var(--theme-ease)}
+.flipper{transition:transform .65s cubic-bezier(.22,.77,.2,1),box-shadow var(--theme-duration) var(--theme-ease)}
+.theme-toggle{transition:background-color var(--theme-duration) var(--theme-ease),color var(--theme-duration) var(--theme-ease),border-color var(--theme-duration) var(--theme-ease),box-shadow var(--theme-duration) var(--theme-ease),transform .18s ease}
 @media(hover:hover){.theme-toggle:hover{background:var(--theme-button-hover);transform:translateY(-1px)}}
 .theme-toggle:active{transform:scale(.96)}
 @media(max-width:660px){.top{padding-right:calc(72px + env(safe-area-inset-right,0px))}.theme-toggle{top:calc(10px + env(safe-area-inset-top,0px));right:calc(16px + env(safe-area-inset-right,0px));width:44px;height:44px}}
 @media(max-width:380px){.top .brand{gap:8px}.pwa-status{max-width:78px}}
-@media(prefers-reduced-motion:reduce){.theme-toggle{transition:none}}
+@media(prefers-reduced-motion:reduce){
+  :is(body,header,.brand,.brand-mark,.count,.heading h1,.heading p,.toolbar,.tab,.search,.search svg,.search input,.group h2,.number,.face-status,.face-status strong,.help,.empty,.empty h2,footer,.pwa-status,.pwa-install-dialog,.pwa-install-dialog p,.theme-toggle,.theme-disc,.theme-cutout,.theme-rays,.flipper){transition:none}
+  .search input::placeholder,.pwa-install-dialog::backdrop{transition:none}
+}
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -119,8 +137,20 @@ button:focus-visible,input:focus-visible{outline-color:var(--focus)}
 <body>
 <header><div class="top"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2 23h22M4 22V13l6-3v12M10 22V4l7-2v20M17 22V9l5 3v10M13 7v2m0 3v2m0 3v2"/></svg></span>BANCO IMOBILIÁRIO</div><div class="pwa-tools"><span class="count" id="count">28 de 28 títulos</span><span class="pwa-status" id="pwa-status" role="status" hidden></span></div></div></header>
 <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Tema escuro" aria-pressed="false" title="Ativar tema escuro">
-  <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg>
-  <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+  <svg class="theme-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+    <defs>
+      <mask id="theme-eclipse" x="0" y="0" width="24" height="24" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" style="mask-type:luminance">
+        <rect width="24" height="24" fill="white"/>
+        <circle class="theme-cutout" cx="12" cy="12" r="8.1" fill="black"/>
+      </mask>
+    </defs>
+    <g class="theme-rays" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+      <path d="M12 1.7v2.2m0 16.2v2.2M1.7 12h2.2m16.2 0h2.2M4.7 4.7l1.6 1.6m11.4 11.4 1.6 1.6M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"/>
+    </g>
+    <g mask="url(#theme-eclipse)">
+      <circle class="theme-disc" cx="12" cy="12" r="8.2" fill="currentColor"/>
+    </g>
+  </svg>
 </button>
 
 <main>

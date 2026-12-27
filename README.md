@@ -110,7 +110,7 @@ Os registros estão definidos na constante `data` em `public/index.html`. As fun
 - **Verso:** valores de aluguel e construções nas propriedades; cálculo dos lucros nas companhias; hipoteca e aquisição.
 - **Interação:** animação de flip horizontal em CSS, com hover quando disponível, foco por teclado e clique/toque. A tecla Escape retorna o card à frente.
 - **PWA:** botão circular flutuante com ícone SVG no canto inferior direito. Oferece o prompt nativo quando disponível e instruções alternativas nos demais navegadores; fica oculto quando a aplicação está instalada em modo standalone.
-- **Tema:** botão circular flutuante no canto superior direito com sol/lua. O tema inicial segue a preferência do sistema; a escolha manual é persistida em `localStorage` (chave `catalogo-bim-theme`). A troca afeta a interface, não a paleta interna dos SVGs.
+- **Tema:** botão circular flutuante no canto superior direito com sol/lua. O tema inicial segue a preferência do sistema; a escolha manual é persistida em `localStorage` (chave `catalogo-bim-theme`). A troca afeta a interface, não a paleta interna dos SVGs. As cores transitam em 440 ms; o ícone usa um disco SVG, máscara de eclipse e raios animados em 560 ms, com alternativa sem movimento quando o sistema solicita redução de animações.
 - **Acessibilidade:** preservar rótulos acessíveis, operabilidade por teclado, estados de foco e legibilidade em telas pequenas.
 
 A estrutura das cartas deve permanecer em SVG inline: textos, valores e formas são vetoriais, não sobreposições de blocos HTML sobre uma imagem rasterizada. As ilustrações WebP são integradas ao SVG como recursos externos.
@@ -156,7 +156,7 @@ Abra `http://127.0.0.1:8765/` no navegador. Evite abrir o HTML diretamente por `
 
 ## 8. Estratégia de cache e atualização
 
-O service worker atual utiliza o cache `catalogo-pessoal-bi-v4` e pré-armazena a página inicial, o manifesto, o script de instalação, os ícones, as imagens e as fontes locais.
+O service worker atual utiliza o cache `catalogo-pessoal-bi-v5` e pré-armazena a página inicial, o manifesto, o script de instalação, os ícones, as imagens e as fontes locais.
 
 - Navegação: tenta buscar a versão online e utiliza a página armazenada quando a rede não estiver disponível.
 - Recursos pré-cacheados: são servidos preferencialmente do cache.
