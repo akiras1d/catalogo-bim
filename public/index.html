@@ -4,6 +4,50 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Catálogo pessoal de propriedades e companhias com títulos de posse vetoriais interativos.">
 <title>Catálogo de Títulos de Posse</title>
+<meta name="theme-color" content="#102e42">
+<script>
+(() => {
+  'use strict';
+  const key = 'catalogo-bim-theme';
+  const root = document.documentElement;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  let preference = null;
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved === 'light' || saved === 'dark') preference = saved;
+  } catch {}
+  const current = () => preference || (system.matches ? 'dark' : 'light');
+  function applyTheme() {
+    const theme = current();
+    root.dataset.theme = theme;
+    meta.content = theme === 'dark' ? '#182632' : '#102e42';
+    const button = document.getElementById('theme-toggle');
+    if (button) {
+      button.setAttribute('aria-pressed', String(theme === 'dark'));
+      button.title = theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro';
+    }
+  }
+  // Aplicar antes da primeira pintura para evitar um flash do tema incorreto.
+  applyTheme();
+  system.addEventListener?.('change', applyTheme);
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : null;
+      applyTheme();
+    }
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    const button = document.getElementById('theme-toggle');
+    applyTheme();
+    button.addEventListener('click', () => {
+      preference = current() === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(key, preference); } catch {}
+      applyTheme();
+    });
+  });
+})();
+</script>
 <style>
 @font-face{font-family:Space;src:url(./assets/fonts/space-regular.ttf)}@font-face{font-family:Space;src:url(./assets/fonts/space-bold.ttf);font-weight:700}@font-face{font-family:Playfair;src:url(./assets/fonts/playfair-regular.ttf)}
 :root{--navy:#10384f;--ink:#25343b;--muted:#627580;--line:#dce6ec;--bg:#f6f9fb;--white:#fff}
@@ -36,14 +80,49 @@ footer{max-width:1220px;margin:auto;padding:15px 36px 24px;color:var(--muted);fo
 @media(max-width:600px){.pwa-tools{gap:6px;flex-wrap:wrap}.pwa-status{font-size:10px}.top .brand{font-size:11px}.pwa-tools .count{display:none}.pwa-install{right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:54px;height:54px}}
 @media(display-mode:standalone){.pwa-install{display:none!important}}
 @media(prefers-reduced-motion:reduce){.pwa-install{transition:none}}
+
+/* Tema da interface: as cores internas dos SVGs das cartas permanecem fixas. */
+:root{color-scheme:light;--surface:#fff;--surface-selected:#e4edf3;--input-border:#cad8e1;--focus:#3289b8;--outline:#d4e0e7;--dialog-text:#496275;--success:#53736a;--warning:#8a5122;--theme-button:#163d53;--theme-button-hover:#285a73;--theme-button-ink:#fff;--theme-shadow:0 5px 18px #112e4233}
+:root[data-theme="dark"]{color-scheme:dark;--navy:#e0edf7;--ink:#dce7ef;--muted:#a7bac8;--line:#354b5a;--bg:#111b24;--surface:#182632;--surface-selected:#274356;--input-border:#405565;--focus:#86c9f3;--outline:#405565;--dialog-text:#b7cad8;--success:#9dddc4;--warning:#ffc38d;--theme-button:#243e51;--theme-button-hover:#35566e;--theme-button-ink:#e0edf7;--theme-shadow:0 5px 18px #050a1066}
+header,.search,.empty,.pwa-install-dialog{background:var(--surface)}
+.tab[aria-selected=true]{background:var(--surface-selected)}
+.search{border-color:var(--input-border)}
+.search input::placeholder{color:var(--muted);opacity:1}
+button:focus-visible,input:focus-visible{outline-color:var(--focus)}
+.search:focus-within{outline-color:var(--focus)}
+.pwa-status{color:var(--success)}
+.pwa-status[data-state="error"]{color:var(--warning)}
+.pwa-install-dialog{border-color:var(--outline);color:var(--navy)}
+.pwa-install-dialog p{color:var(--dialog-text)}
+:root[data-theme="dark"] .flipper{box-shadow:0 13px 28px #0004,0 2px 5px #0003}
+:root[data-theme="dark"] .pwa-install-dialog::backdrop{background:#02080dbb}
+/* Seletor fixo no topo, com área de toque confortável e espaço reservado no cabeçalho. */
+.top{padding-right:calc(90px + env(safe-area-inset-right,0px))}
+.brand{min-width:0}
+.brand-mark{flex-shrink:0}
+.pwa-tools{min-width:0}
+.theme-toggle{position:fixed;z-index:50;top:calc(14px + env(safe-area-inset-top,0px));right:calc(22px + env(safe-area-inset-right,0px));width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--input-border);background:var(--theme-button);color:var(--theme-button-ink);box-shadow:var(--theme-shadow);padding:0;transition:background .18s ease,transform .18s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.theme-toggle svg{width:23px;height:23px;grid-area:1/1}
+.theme-toggle .theme-sun{display:none}
+:root[data-theme="dark"] .theme-toggle .theme-sun{display:block}
+:root[data-theme="dark"] .theme-toggle .theme-moon{display:none}
+@media(hover:hover){.theme-toggle:hover{background:var(--theme-button-hover);transform:translateY(-1px)}}
+.theme-toggle:active{transform:scale(.96)}
+@media(max-width:660px){.top{padding-right:calc(72px + env(safe-area-inset-right,0px))}.theme-toggle{top:calc(10px + env(safe-area-inset-top,0px));right:calc(16px + env(safe-area-inset-right,0px));width:44px;height:44px}}
+@media(max-width:380px){.top .brand{gap:8px}.pwa-status{max-width:78px}}
+@media(prefers-reduced-motion:reduce){.theme-toggle{transition:none}}
 </style>
-<meta name="theme-color" content="#102e42">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 </head>
 <body>
 <header><div class="top"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2 23h22M4 22V13l6-3v12M10 22V4l7-2v20M17 22V9l5 3v10M13 7v2m0 3v2m0 3v2"/></svg></span>BANCO IMOBILIÁRIO</div><div class="pwa-tools"><span class="count" id="count">28 de 28 títulos</span><span class="pwa-status" id="pwa-status" role="status" hidden></span></div></div></header>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Tema escuro" aria-pressed="false" title="Ativar tema escuro">
+  <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg>
+  <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+</button>
+
 <main>
 <div class="heading"><h1>Títulos de posse</h1><p>22 propriedades · 8 grupos de cores · 6 companhias</p></div>
 <div class="toolbar"><div class="tabs" role="tablist" aria-label="Classe de investimento"><button class="tab" role="tab" aria-selected="true" data-filter="all">Todos <small id="all-count">28</small></button><button class="tab" role="tab" aria-selected="false" data-filter="property">Propriedades <small id="property-count">22</small></button><button class="tab" role="tab" aria-selected="false" data-filter="company">Companhias <small id="company-count">6</small></button></div><label class="search"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Pesquisar título..." aria-label="Pesquisar título"></label></div>

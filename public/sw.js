@@ -1,6 +1,6 @@
 /* Catálogo PWA: conteúdo estático com suporte offline. */
 const CACHE_PREFIX = 'catalogo-pessoal-bi-';
-const CACHE = CACHE_PREFIX + 'v3';
+const CACHE = CACHE_PREFIX + 'v4';
 const base = self.registration.scope;
 const assets = [
   './', './manifest.webmanifest', './pwa.js?v=3',

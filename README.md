@@ -29,7 +29,7 @@ O projeto é um catálogo pessoal de referência, não uma implementação digit
 | PWA | Web App Manifest | Identidade, ícones e modo standalone |
 | Offline | Service Worker + Cache API | Pré-cache dos recursos, consulta sem internet e atualização |
 | Versionamento | Git / GitHub | Histórico, colaboração e commits |
-| Hospedagem prevista | Cloudflare Pages | Distribuição estática por HTTPS e deploy via Git |
+| Hospedagem | Cloudflare Pages | Distribuição estática por HTTPS e deploy via Git |
 | Persistência futura (opcional) | Cloudflare D1 + Pages Functions | Dados editáveis e sincronização, caso sejam necessários |
 
 **Princípio:** manter a arquitetura estática, simples e sem dependências externas enquanto atende ao escopo. Não há framework, gerenciador de pacotes, etapa de build, API ou banco de dados no estado atual.
@@ -52,7 +52,7 @@ flowchart TD
   G --> K["Cache API · uso offline"]
 ```
 
-Cloudflare Pages é a plataforma de publicação escolhida. A instalação e o funcionamento no domínio definitivo devem ser validados após o deploy.
+Cloudflare Pages hospeda o catálogo em https://catalogo-bim.pages.dev. O site já está acessível; a instalação, o funcionamento offline e a atualização devem ser validados a cada nova versão.
 
 ## 4. Estrutura do repositório
 
@@ -110,6 +110,7 @@ Os registros estão definidos na constante `data` em `public/index.html`. As fun
 - **Verso:** valores de aluguel e construções nas propriedades; cálculo dos lucros nas companhias; hipoteca e aquisição.
 - **Interação:** animação de flip horizontal em CSS, com hover quando disponível, foco por teclado e clique/toque. A tecla Escape retorna o card à frente.
 - **PWA:** botão circular flutuante com ícone SVG no canto inferior direito. Oferece o prompt nativo quando disponível e instruções alternativas nos demais navegadores; fica oculto quando a aplicação está instalada em modo standalone.
+- **Tema:** botão circular flutuante no canto superior direito com sol/lua. O tema inicial segue a preferência do sistema; a escolha manual é persistida em `localStorage` (chave `catalogo-bim-theme`). A troca afeta a interface, não a paleta interna dos SVGs.
 - **Acessibilidade:** preservar rótulos acessíveis, operabilidade por teclado, estados de foco e legibilidade em telas pequenas.
 
 A estrutura das cartas deve permanecer em SVG inline: textos, valores e formas são vetoriais, não sobreposições de blocos HTML sobre uma imagem rasterizada. As ilustrações WebP são integradas ao SVG como recursos externos.
@@ -155,7 +156,7 @@ Abra `http://127.0.0.1:8765/` no navegador. Evite abrir o HTML diretamente por `
 
 ## 8. Estratégia de cache e atualização
 
-O service worker atual utiliza o cache `catalogo-pessoal-bi-v3` e pré-armazena a página inicial, o manifesto, o script de instalação, os ícones, as imagens e as fontes locais.
+O service worker atual utiliza o cache `catalogo-pessoal-bi-v4` e pré-armazena a página inicial, o manifesto, o script de instalação, os ícones, as imagens e as fontes locais.
 
 - Navegação: tenta buscar a versão online e utiliza a página armazenada quando a rede não estiver disponível.
 - Recursos pré-cacheados: são servidos preferencialmente do cache.
