@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Catálogo pessoal de propriedades e companhias com títulos de posse vetoriais interativos.">
+<title>Catálogo de Títulos de Posse</title>
+<style>
+@font-face{font-family:Space;src:url(./assets/fonts/space-regular.ttf)}@font-face{font-family:Space;src:url(./assets/fonts/space-bold.ttf);font-weight:700}@font-face{font-family:Playfair;src:url(./assets/fonts/playfair-regular.ttf)}
+:root{--navy:#10384f;--ink:#25343b;--muted:#627580;--line:#dce6ec;--bg:#f6f9fb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Space,system-ui,sans-serif;font-size:16px;background:var(--bg);color:var(--ink)}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #3289b8;outline-offset:4px}
+header{background:#fff;border-bottom:1px solid var(--line)}.top{max-width:1220px;padding:18px 36px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.075em;color:var(--navy);font-size:14px}.brand-mark{width:38px;height:38px;border:1.5px solid var(--navy);display:grid;place-items:center;border-radius:8px}.brand-mark svg{width:25px;height:25px}.count{font-size:14px;color:var(--muted)}
+main{max-width:1220px;padding:35px 36px 56px;margin:auto}.heading h1{font-family:Playfair,Georgia,serif;font-size:clamp(2.3rem,5vw,4.1rem);letter-spacing:-.045em;line-height:1.04;font-weight:400;color:var(--navy);margin:0}.heading p{font-size:15px;color:var(--muted);margin:12px 0 28px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:30px}.tabs{display:flex;gap:5px;flex-wrap:wrap}.tab{background:transparent;border:0;color:var(--muted);border-radius:7px;padding:11px 16px;white-space:nowrap;font-weight:700;font-size:14px}.tab[aria-selected=true]{color:var(--navy);background:#e4edf3}.tab small{font-size:12px;font-weight:400;margin-left:4px}.search{display:flex;align-items:center;gap:10px;width:min(295px,100%);border:1px solid #cad8e1;border-radius:8px;background:#fff;padding:11px 13px}.search svg{width:18px;flex:0 0 18px;color:var(--muted)}.search input{font-size:14px;width:100%;border:0;outline:0!important;background:transparent;min-width:0;color:var(--ink)}.search:focus-within{outline:2px solid #3289b8}
+.group{margin:0 0 38px}.group-head{display:flex;align-items:center;gap:10px;margin:0 0 17px}.dot{width:11px;height:11px;border-radius:50%;background:var(--group)}.group h2{font-size:17px;color:var(--navy);margin:0}.number{color:var(--muted);font-size:14px;margin-left:4px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));gap:25px;align-items:start}
+.card-slot{width:100%;min-width:0}.flip-button{display:block;width:100%;aspect-ratio:400/440;position:relative;perspective:1100px;border:0;background:none;padding:0;border-radius:16px;text-align:left;touch-action:manipulation}.flipper{position:relative;width:100%;height:100%;display:block;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.22,.77,.2,1);border-radius:16px;box-shadow:0 13px 28px #12324f26,0 2px 5px #12324f14}.flip-button.is-back .flipper{transform:rotateY(180deg)}.face{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:hidden;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden}.face svg{display:block;width:100%;height:100%}.back{transform:rotateY(180deg)}.card-slot .face-status{text-align:center;margin:12px 0 0;font-size:13px;color:var(--muted)}.card-slot .face-status strong{font-weight:700;color:var(--navy)}.help{font-size:14px;color:var(--muted);margin:0 0 22px;line-height:1.55}.empty{padding:44px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--muted);text-align:center}.empty h2{margin:0 0 8px;font-size:18px;color:var(--navy)}.empty p{margin:0}
+footer{max-width:1220px;margin:auto;padding:15px 36px 24px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:660px){.top{padding:15px 20px}main{padding:28px 20px 40px}.toolbar{flex-wrap:wrap}.search{width:100%}.cards{grid-template-columns:minmax(0,368px);justify-content:center}.heading h1{font-size:2.6rem}footer{padding:15px 20px}}@media(max-width:380px){.top{gap:8px}.brand{font-size:12px;letter-spacing:.04em}.brand-mark{width:32px;height:32px}.count{font-size:12px}.tab{padding:9px 10px}.heading h1{font-size:2.25rem}.cards{grid-template-columns:minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){.flipper{transition:none}}
+@font-face{font-family:Inter;src:url(./assets/fonts/inter-regular.ttf);font-display:swap;font-weight:400 500}@font-face{font-family:Inter;src:url(./assets/fonts/inter-bold.ttf);font-display:swap;font-weight:600 900}
+
+.pwa-tools{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+/* Botão flutuante de instalação: SVG circular, sem rótulo visual. */
+.pwa-install{position:fixed;right:calc(22px + env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:50;width:56px;height:56px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid #376078;background:#163d53;color:#fff;box-shadow:0 7px 22px #112e4250;cursor:pointer;transition:transform .18s ease,background .18s ease,box-shadow .18s ease;-webkit-tap-highlight-color:transparent}
+.pwa-install svg{display:block;width:29px;height:29px}
+.pwa-install:hover{background:#285a73;transform:translateY(-2px);box-shadow:0 9px 26px #112e4260}
+.pwa-install:active{transform:translateY(0) scale(.96)}
+.pwa-install:focus-visible{outline:3px solid #5191b8;outline-offset:3px}
+.pwa-install:disabled{opacity:.6;cursor:wait;transform:none}
+.pwa-install[hidden],.pwa-status[hidden]{display:none!important}
+.pwa-status{font:500 12px Inter,sans-serif;color:#53736a;display:block;text-align:right;line-height:1.4}
+.pwa-status[data-state="error"]{color:#8a5122}
+.pwa-install-dialog{width:min(400px,calc(100% - 36px));max-width:none;box-sizing:border-box;border:1px solid #d4e0e7;border-radius:18px;padding:24px;background:#fff;color:#163d53;box-shadow:0 16px 64px #102e4240;font:400 14px/1.6 Inter,sans-serif}
+.pwa-install-dialog::backdrop{background:#102e4280;backdrop-filter:blur(3px)}
+.pwa-install-dialog h2{font:700 21px/1.3 Inter,sans-serif;margin:0 0 12px}
+.pwa-install-dialog p{margin:0 0 12px;color:#496275}
+.pwa-dialog-close{display:block;margin:18px 0 0 auto;padding:9px 18px;border:0;border-radius:8px;background:#163d53;color:#fff;font:600 13px Inter,sans-serif;cursor:pointer}
+.pwa-dialog-close:focus-visible{outline:3px solid #5191b8;outline-offset:3px}
+@media(max-width:600px){.pwa-tools{gap:6px;flex-wrap:wrap}.pwa-status{font-size:10px}.top .brand{font-size:11px}.pwa-tools .count{display:none}.pwa-install{right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:54px;height:54px}}
+@media(display-mode:standalone){.pwa-install{display:none!important}}
+@media(prefers-reduced-motion:reduce){.pwa-install{transition:none}}
+</style>
+<meta name="theme-color" content="#102e42">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+<body>
+<header><div class="top"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2 23h22M4 22V13l6-3v12M10 22V4l7-2v20M17 22V9l5 3v10M13 7v2m0 3v2m0 3v2"/></svg></span>BANCO IMOBILIÁRIO</div><div class="pwa-tools"><span class="count" id="count">28 de 28 títulos</span><span class="pwa-status" id="pwa-status" role="status" hidden></span></div></div></header>
+<main>
+<div class="heading"><h1>Títulos de posse</h1><p>22 propriedades · 8 grupos de cores · 6 companhias</p></div>
+<div class="toolbar"><div class="tabs" role="tablist" aria-label="Classe de investimento"><button class="tab" role="tab" aria-selected="true" data-filter="all">Todos <small id="all-count">28</small></button><button class="tab" role="tab" aria-selected="false" data-filter="property">Propriedades <small id="property-count">22</small></button><button class="tab" role="tab" aria-selected="false" data-filter="company">Companhias <small id="company-count">6</small></button></div><label class="search"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Pesquisar título..." aria-label="Pesquisar título"></label></div>
+<p class="help" id="help">Passe o mouse sobre uma carta para ver seu verso. Clique para mantê-lo aberto ou use Tab para virar a carta.</p>
+<div id="catalog"></div>
+</main><footer>Catálogo pessoal · Dados dos títulos do seu exemplar</footer>
+<script>
+const ART_DATA = {"agua":"./assets/art/agua.webp","avenida":"./assets/art/avenida.webp","carbono":"./assets/art/carbono.webp","energia":"./assets/art/energia.webp","igreja":"./assets/art/igreja.webp","jardim":"./assets/art/jardim.webp","mineracao":"./assets/art/mineracao.webp","petroleo":"./assets/art/petroleo.webp","ponte":"./assets/art/ponte.webp","pontocom":"./assets/art/pontocom.webp","praia":"./assets/art/praia.webp","residencial":"./assets/art/residencial.webp","rua":"./assets/art/rua.webp","viaduto":"./assets/art/viaduto.webp"};
+// Transcrição dos títulos do exemplar do usuário. Valores em milhares da moeda do jogo.
+const groupsConfig={
+ 'Verde-oliva':{color:'#819e35',from:'#617f23',to:'#385514',accent:'#bfd77d'},
+ 'Vermelho':{color:'#e34b58',from:'#b92d40',to:'#812a3b',accent:'#f9a9b0'},
+ 'Roxo':{color:'#9271dc',from:'#64469c',to:'#47326e',accent:'#d5bcfe'},
+ 'Rosa':{color:'#d5448b',from:'#cd3e85',to:'#85335f',accent:'#f6a4ce'},
+ 'Vinho':{color:'#a35a90',from:'#813768',to:'#532345',accent:'#e8aed5'},
+ 'Verde':{color:'#24ad78',from:'#087751',to:'#06563b',accent:'#a0e6ca'},
+ 'Laranja':{color:'#ec8a43',from:'#ad4d23',to:'#7c351e',accent:'#ffc293'},
+ 'Amarelo':{color:'#e4b644',from:'#9b6e0a',to:'#6f5108',accent:'#ffda7e'},
+ 'Companhias':{color:'#57a9e0',from:'#1c3548',to:'#142536',accent:'#a5d9f9'}
+};
+const property=(id,title,group,art,purchase,rents,construction,mortgage,uncertain=false)=>({
+ id,name:title.replaceAll('|',' '),lines:title.split('|'),class:'property',group,art,purchase,rents,construction,mortgage,uncertain,...groupsConfig[group]
+});
+const company=(id,title,art,purchase,multiplier,mortgage)=>({
+ id,name:title.replaceAll('|',' '),lines:title.split('|'),class:'company',group:'Companhias',art,purchase,multiplier,mortgage,...groupsConfig.Companhias
+});
+const data=[
+ property(1,'Jd. Botânico','Verde-oliva','jardim',100,[4,20,60,180,320,450],50,50),
+ property(2,'Av. Niemeyer','Verde-oliva','avenida',75,[2,10,30,90,160,250],50,50),
+ property(3,'Av. Beira Mar','Verde-oliva','avenida',60,[6,30,90,270,400,500],50,50),
+ property(4,'Av. Ibirapuera','Vermelho','avenida',220,[18,90,250,700,875,1050],150,110),
+ property(7,'Av. Juscelino|Kubitschek','Vermelho','avenida',240,[18,90,250,700,875,1050],150,110),
+ property(8,'Rua Oscar Freire','Vermelho','rua',220,[20,100,300,750,925,1100],150,120),
+ property(5,'Praça da Sé','Roxo','igreja',200,[14,70,200,550,750,950],100,100),
+ property(6,'Rua da|Consolação','Roxo','rua',180,[14,70,200,550,750,950],100,100),
+ property(9,'Viaduto do Chá','Roxo','viaduto',180,[16,80,220,600,800,1000],100,100),
+ property(10,'Higienópolis','Rosa','residencial',400,[50,200,600,1400,1700,2000],200,175),
+ property(11,'Jardins','Rosa','residencial',350,[35,175,500,1100,1300,1500],200,200),
+ property(12,'Av. São João','Vinho','avenida',120,[8,40,100,300,450,600],50,60),
+ property(16,'Av. Ipiranga','Vinho','avenida',100,[6,30,90,270,400,500],50,50),
+ property(13,'Ponte do Guaíba','Verde','ponte',140,[10,50,150,450,625,750],100,70),
+ property(14,'Av. Paulista','Verde','avenida',160,[12,60,180,500,700,900],100,80),
+ property(15,'Av. Recife','Verde','avenida',140,[10,50,150,450,625,750],100,70),
+ property(17,'Praça dos|Três Poderes','Laranja','jardim',320,[28,150,450,1000,1200,1400],200,160),
+ property(18,'Praça Castro|Alves','Laranja','jardim',300,[26,130,390,900,1100,1275],200,150),
+ property(19,'Av. do Contorno','Laranja','avenida',300,[26,130,390,900,1100,1275],200,150,true),
+ property(20,'Barra da Tijuca','Amarelo','praia',260,[22,110,330,800,975,1150],150,130),
+ property(21,'Ponte Rio-Niterói','Amarelo','ponte',280,[22,110,330,800,975,1150],150,130),
+ property(22,'Marina da Glória','Amarelo','praia',260,[26,130,360,850,1025,1200],150,140),
+ company(23,'Companhia de Água|e Saneamento','agua',200,50,100),
+ company(24,'Central de|Força e Luz','energia',200,50,100),
+ company(25,'Pontocom','pontocom',150,40,75),
+ company(26,'Créditos de|Carbono','carbono',150,40,75),
+ company(27,'Companhia de|Mineração','mineracao',200,50,100),
+ company(28,'Companhia|Petrolífera','petroleo',200,50,100)
+];
+
+</script>
+<script>
+const catalog=document.getElementById('catalog'), search=document.getElementById('search'),tabs=[...document.querySelectorAll('.tab')], hover=matchMedia('(hover:hover) and (pointer:fine)');
+let filter='all';if(!hover.matches)document.getElementById('help').textContent='Toque em uma carta para alternar entre frente e verso.';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const money=n=>'$ '+(n*1000).toLocaleString('pt-BR');
+const rentLabels=['Sem construções','1 casa','2 casas','3 casas','4 casas','Hotel'];
+const tx=(x,y,s,size=14,fill='#dbe6ee',weight=400,anchor='start',spacing=0)=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" fill="${fill}" letter-spacing="${spacing}">${esc(s)}</text>`;
+const rect=(x,y,w,h,fill,rx=0,stroke='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}"/>`;
+function title(d,x,y,size,step,maxWidth=346,fill='#fff'){
+ // Guard against long titles without changing the underlying text.
+ return d.lines.map((line,i)=>{const sz=Math.min(size,maxWidth/(Math.max(line.length,1)*.59));return tx(x,y+i*step,line,sz,fill,700,'start',-.65)}).join('');
+}
+function base(d,face){
+ const k=face+d.id;
+ return `<svg viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" aria-hidden="true"><defs>
+ <linearGradient id="dark-${k}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#182e40"/><stop offset="1" stop-color="#0c1824"/></linearGradient>
+ <radialGradient id="glow-${k}"><stop stop-color="#315267" stop-opacity=".85"/><stop offset="1" stop-color="#142535" stop-opacity="0"/></radialGradient>
+ <linearGradient id="accent-${k}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${d.from}"/><stop offset="1" stop-color="${d.to}"/></linearGradient>
+ <clipPath id="clip-${k}"><rect x="1" y="1" width="398" height="438" rx="17"/></clipPath></defs>
+ <rect x="1" y="1" width="398" height="438" rx="17" fill="url(#dark-${k})" stroke="${d.color}" stroke-width="2"/>
+ <g clip-path="url(#clip-${k})">`;
+}
+const close=(d,inner=false)=>`</g><rect x="1" y="1" width="398" height="438" rx="17" fill="none" stroke="${d.color}" stroke-width="2"/>${inner?rect(12,12,376,416,'none',12,'#394e60'):''}</svg>`;
+const meta=(d,x=28,y=37,fill='#b8cbd7')=>tx(x,y,'TÍTULO DE POSSE',12,fill,600,'start',1.35)+tx(400-x,y,'Nº '+d.id,12,fill,400,'end');
+const pill=d=>rect(28,60,115,24,'#203f54',12,'#4a94c4')+`<circle cx="41" cy="72" r="4" fill="#8acdf8"/>`+tx(51,76,'COMPANHIA',11,'#a5d9f9',600);
+const module=(x,y,w,h,label,value,accent='#b9cbd7')=>rect(x,y,w,h,'#203746',7,'#344f5e')+tx(x+10,y+16,label,10,accent,600,'start',.5)+tx(x+10,y+h-8,value,17,'#fff',700);
+const art=(d,x,y,w,h)=>`<image x="${x}" y="${y}" width="${w}" height="${h}" href="${ART_DATA[d.art]}" preserveAspectRatio="xMidYMid meet"/>`;
+function frontSVG(d){
+ if(d.class==='property'){
+  const k='front'+d.id,two=d.lines.length>1;
+  return base(d,'front')+
+   `<rect x="0" y="0" width="400" height="131" fill="url(#accent-${k})"/>`+
+   meta(d,28,36,'#fff')+title(d,26,two?74:91,two?30:43,30,346)+
+   tx(28,116,'GRUPO '+d.group.toUpperCase(),11.5,'#fff',600,'start',1.25)+
+   `<ellipse cx="200" cy="246" rx="181" ry="112" fill="url(#glow-${k})"/>`+
+   art(d,24,140,352,218)+rect(0,366,400,74,'#142c3d')+rect(0,366,400,2,d.color)+
+   tx(27,393,'AQUISIÇÃO',11,'#b8cbd7',600,'start',1.3)+tx(26,425,money(d.purchase),31,'#fff',700)+close(d);
+ }
+ const k='front'+d.id,two=d.lines.length>1;
+ return base(d,'front')+meta(d,28,42)+pill(d)+
+   title(d,26,two?117:128,two?34:40,33,348)+
+   `<ellipse cx="200" cy="251" rx="172" ry="115" fill="url(#glow-${k})"/>`+
+   art(d,32,155,336,202)+rect(28,363,344,49,'#213849',9,'#3d5362')+
+   tx(43,381,'AQUISIÇÃO',10.5,'#b7cfdd',600,'start',1.1)+tx(356,397,money(d.purchase),27,'#fff',700,'end')+close(d,true);
+}
+function backSVG(d){
+ if(d.class==='property'){
+ const k='back'+d.id,two=d.lines.length>1,side=d.name.length<=10;
+ const rows=d.rents.map((n,i)=>rect(22,110+25*i,356,23,i%2?'#192e3d':'#1c3040',5)+tx(32,126+25*i,rentLabels[i],13.5)+tx(368,126+25*i,money(n),15,'#fff',700,'end')).join('');
+ return base(d,'back')+
+  `<rect x="0" y="0" width="400" height="85" fill="url(#accent-${k})"/>`+
+  tx(22,24,'TÍTULO DE POSSE',10,'#fff',600,'start',1.1)+tx(378,24,'Nº '+d.id,11,'#fff',400,'end')+
+  tx(side?378:326,side?58:24,'GRUPO '+d.group.toUpperCase(),side?10:9,'#fff',600,'end',.4)+
+  title(d,21,two?50:59,two?24:30,25,side?244:356)+
+  tx(22,101,'ALUGUÉIS',10.5,d.accent,700,'start',1.5)+rows+
+  tx(22,278,'CONSTRUÇÃO E VALORES',10.5,d.accent,700,'start',1.25)+
+  module(22,286,174,56,d.uncertain?'COMPRAR CASA*':'COMPRAR CASA',money(d.construction))+
+  module(204,286,174,56,'COMPRAR HOTEL',money(d.construction))+
+  module(22,350,174,56,'HIPOTECA',money(d.mortgage))+
+  module(204,350,174,56,'AQUISIÇÃO',money(d.purchase))+
+  tx(200,425,d.uncertain?'* Compra da casa: valor a confirmar (carta danificada).':'Valores na moeda do jogo ($)',d.uncertain?10:10,d.uncertain?'#ffda96':'#a6becb',500,'middle')+close(d);
+ }
+ const two=d.lines.length>1;
+ return base(d,'back')+meta(d,28,37)+
+  rect(28,49,104,21,'#24485e',11,'#4a94c4')+`<circle cx="40" cy="59.5" r="3.5" fill="#8acdf8"/>`+tx(49,63,'COMPANHIA',10,'#a5d9f9',600)+
+  title(d,26,two?101:116,two?29:36,29,346)+
+  rect(28,147,344,130,'#1c3548',10,'#3b5b75')+
+  tx(43,168,'LUCRO A RECEBER',11,'#9ed4f9',700,'start',1.1)+
+  tx(200,191,'Soma dos dados ×',16,'#dbeaf3',500,'middle')+
+  tx(200,230,money(d.multiplier),33,'#fff',700,'middle')+
+  `<line x1="43" y1="241" x2="357" y2="241" stroke="#3a5366"/>`+
+  tx(43,262,'Exemplo: 3 + 4 = 7',12,'#b8cbd7',500)+tx(357,262,money(7*d.multiplier),16,'#a5d9f9',700,'end')+
+  tx(28,302,'VALORES DO TÍTULO',10.5,'#a5d9f9',700,'start',1.3)+
+  module(28,310,344,46,'HIPOTECA',money(d.mortgage))+
+  module(28,365,344,46,'AQUISIÇÃO',money(d.purchase))+close(d,true);
+}
+function accessibility(d,back){
+ let result=d.name+', título '+d.id+'. ';
+ if(!back)return result+(d.class==='property'?'Grupo '+d.group:'Companhia')+'. Aquisição '+money(d.purchase)+'. Mostrar verso.';
+ if(d.class==='property')result+=d.rents.map((v,i)=>rentLabels[i]+': '+money(v)).join('; ')+'. Comprar casa e hotel: '+money(d.construction)+' cada. ';
+ else result+='Lucro: soma dos dados multiplicada por '+money(d.multiplier)+'. ';
+ return result+'Hipoteca '+money(d.mortgage)+'. Aquisição '+money(d.purchase)+(d.uncertain?'. Compra de casa a confirmar.':'.')+' Voltar à frente.';
+}
+function bindCard(button,d){
+let back=false,pinned=false;
+const status=button.parentElement.querySelector('.face-status strong'),fr=button.querySelector('.front'),rv=button.querySelector('.back');
+function setBack(value){back=value;button.classList.toggle('is-back',value);button.setAttribute('aria-pressed',String(value));button.setAttribute('aria-label',accessibility(d,value));fr.setAttribute('aria-hidden',String(value));rv.setAttribute('aria-hidden',String(!value));status.textContent=value?'Verso':'Frente'}
+button.addEventListener('pointerenter',()=>{if(hover.matches&&!pinned)setBack(true)});button.addEventListener('pointerleave',()=>{if(!pinned)setBack(false)});
+button.addEventListener('focus',()=>{if(button.matches(':focus-visible')&&!pinned)setBack(true)});button.addEventListener('blur',()=>{if(!pinned)setBack(false)});
+button.addEventListener('click',()=>{if(pinned){pinned=false;setBack(false)}else{pinned=true;setBack(true)}});
+button.addEventListener('keydown',e=>{if(e.key==='Escape'){pinned=false;setBack(false)}});
+setBack(false);
+}
+function render(){
+let q=norm(search.value),list=data.filter(d=>(filter==='all'||filter===d.class)&&(!q||norm(d.name+' '+d.group+' '+d.id+' '+(d.class==='property'?'propriedade':'companhia')).includes(q)));
+catalog.replaceChildren();
+if(!list.length){let empty=document.createElement('section');empty.className='empty';empty.innerHTML='<h2>Nenhum título encontrado</h2><p>Experimente pesquisar por nome, grupo ou número.</p>';catalog.append(empty);return}
+const groups=Map.groupBy?Map.groupBy(list,d=>d.group):list.reduce((m,d)=>(m.has(d.group)||m.set(d.group,[]),m.get(d.group).push(d),m),new Map());
+for(const [group,items] of groups){
+const section=document.createElement('section');section.className='group';section.style.setProperty('--group',items[0].color);
+section.innerHTML=`<div class="group-head"><span class="dot" aria-hidden="true"></span><h2>${group==='Companhias'?'Companhias':'Grupo '+esc(group.toLowerCase())}</h2><span class="number">${items.length} ${items.length===1?'título':'títulos'}</span></div><div class="cards"></div>`;
+for(const d of items){const slot=document.createElement('article');slot.className='card-slot';slot.innerHTML=`<button class="flip-button" aria-pressed="false"><span class="flipper"><span class="face front">${frontSVG(d)}</span><span class="face back">${backSVG(d)}</span></span></button><p class="face-status"><strong>Frente</strong> · ${esc(d.name)}</p>`;section.querySelector('.cards').append(slot);bindCard(slot.querySelector('button'),d)}
+catalog.append(section)
+}}
+tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>{filter=tab.dataset.filter;tabs.forEach(x=>x.setAttribute('aria-selected',String(x===tab)));render()});tab.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];next.focus();next.click()}})});search.addEventListener('input',render);
+document.getElementById('count').textContent=data.length+' títulos';
+document.getElementById('all-count').textContent=data.length;
+document.getElementById('property-count').textContent=data.filter(d=>d.class==='property').length;
+document.getElementById('company-count').textContent=data.filter(d=>d.class==='company').length;render();
+</script>
+<button class="pwa-install" id="pwa-install" type="button" aria-label="Instalar aplicativo" title="Instalar aplicativo" hidden>
+  <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M16 4v17m-7-7 7 7 7-7M6 25v3h20v-3"/>
+  </svg>
+</button>
+<dialog class="pwa-install-dialog" id="pwa-install-dialog" aria-labelledby="pwa-install-title">
+  <h2 id="pwa-install-title">Instalar aplicativo</h2>
+  <p id="pwa-install-help">Abra o menu do navegador (⋮) e selecione <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</p>
+  <p id="pwa-install-note">Se o aplicativo já estiver instalado, abra-o pelo ícone da tela inicial ou da área de trabalho.</p>
+  <form method="dialog"><button class="pwa-dialog-close" type="submit">Entendi</button></form>
+</dialog>
+<script src="./pwa.js?v=3" defer></script>
+</body></html>
