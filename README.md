@@ -144,6 +144,29 @@ A estrutura das cartas deve permanecer em SVG inline: textos, valores e formas s
 
 Consulte [DEPLOY.md](DEPLOY.md) para os detalhes de publicação e atualização.
 
+### Fluxo obrigatório de desenvolvimento e publicação
+
+O repositório possui somente duas branches permanentes:
+
+| Branch | Ambiente no Cloudflare Pages | Finalidade |
+| --- | --- | --- |
+| `preview` | Preview | Desenvolvimento, testes e revisão |
+| `main` | Production | Versão estável, aprovada pelo usuário |
+
+Para cada alteração:
+
+1. Antes de iniciar uma nova etapa, sincronizar `preview` com `main`, sem sobrescrever alterações pendentes.
+2. Implementar e testar as mudanças em `preview`. Quando houver alteração do site, incrementar a versão do cache do PWA.
+3. Abrir ou atualizar uma Pull Request de `preview` para `main`. Não fazer commits diretos em `main`.
+4. Aguardar o deploy de Preview do Cloudflare Pages; disponibilizar o endereço real da prévia e verificar o resultado.
+5. Apresentar a PR, os testes e as limitações ao usuário. Aguardar revisão e aprovação explícita antes de promover a versão.
+6. Somente após aprovação, realizar o merge da PR em `main`. Preferir merge commit para preservar a ancestralidade das duas branches.
+7. Confirmar o deploy automático de Production e sincronizar `preview` por fast-forward com a `main`. Não excluir as branches permanentes.
+
+Enquanto a PR estiver em revisão, as correções serão feitas na mesma branch `preview`, produzindo uma nova versão da prévia. Não habilitar auto-merge nem promover alterações sem aprovação. Se o deploy ou os testes falharem, manter a PR aberta e corrigir na `preview`.
+
+As regras acima estabelecem o processo de trabalho; a proteção técnica da branch `main` no GitHub pode ser configurada separadamente, conforme o plano e as permissões disponíveis.
+
 ### Servidor HTTP local (opcional)
 
 A partir da raiz do repositório:
@@ -181,7 +204,8 @@ Ao alterar conteúdo, estilos ou recursos, incrementar a versão em `sw.js`. Ao 
 - [ ] Testar frente e verso por clique, toque, hover e teclado; verificar a responsividade.
 - [ ] Conferir caminhos dos recursos, manifesto, ícones e atualização de cache.
 - [ ] Testar instalação, primeira abertura online e reabertura offline em navegador compatível.
-- [ ] Conferir o deploy antes de considerar uma atualização concluída.
+- [ ] Verificar deploy de Preview e obter aprovação explícita da PR antes do merge em `main`.
+- [ ] Confirmar o deploy de Production e sincronizar `preview` após o merge.
 - [ ] Atualizar este documento quando houver mudanças relevantes na arquitetura ou nas convenções.
 
 Este documento descreve a implementação atual e as decisões acordadas. Extensões futuras devem ser tratadas como propostas, não como funcionalidades já implementadas.
