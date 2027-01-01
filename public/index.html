@@ -53,11 +53,11 @@
 :root{--navy:#10384f;--ink:#25343b;--muted:#627580;--line:#dce6ec;--bg:#f6f9fb;--white:#fff}
 *{box-sizing:border-box}body{margin:0;font-family:Space,system-ui,sans-serif;font-size:16px;background:var(--bg);color:var(--ink)}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #3289b8;outline-offset:4px}
 header{background:#fff;border-bottom:1px solid var(--line)}.top{max-width:1220px;padding:18px 36px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.075em;color:var(--navy);font-size:14px}.brand-mark{width:38px;height:38px;border:1.5px solid var(--navy);display:grid;place-items:center;border-radius:8px}.brand-mark svg{width:25px;height:25px}.count{font-size:14px;color:var(--muted)}
-main{max-width:1220px;padding:35px 36px 56px;margin:auto}.heading h1{font-family:Playfair,Georgia,serif;font-size:clamp(2.3rem,5vw,4.1rem);letter-spacing:-.045em;line-height:1.04;font-weight:400;color:var(--navy);margin:0}.heading p{font-size:15px;color:var(--muted);margin:12px 0 28px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:30px}.tabs{display:flex;gap:5px;flex-wrap:wrap}.tab{background:transparent;border:0;color:var(--muted);border-radius:7px;padding:11px 16px;white-space:nowrap;font-weight:700;font-size:14px}.tab[aria-selected=true]{color:var(--navy);background:#e4edf3}.tab small{font-size:12px;font-weight:400;margin-left:4px}.search{display:flex;align-items:center;gap:10px;width:min(295px,100%);border:1px solid #cad8e1;border-radius:8px;background:#fff;padding:11px 13px}.search svg{width:18px;flex:0 0 18px;color:var(--muted)}.search input{font-size:14px;width:100%;border:0;outline:0!important;background:transparent;min-width:0;color:var(--ink)}.search:focus-within{outline:2px solid #3289b8}
+main{max-width:1220px;padding:35px 36px 56px;margin:auto}.heading h1{font-family:Playfair,Georgia,serif;font-size:clamp(2.3rem,5vw,4.1rem);letter-spacing:-.045em;line-height:1.04;font-weight:400;color:var(--navy);margin:0}.heading p{font-size:15px;color:var(--muted);margin:12px 0 28px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:30px}.search{display:flex;align-items:center;gap:10px;width:min(295px,100%);border:1px solid #cad8e1;border-radius:8px;background:#fff;padding:11px 13px}.search svg{width:18px;flex:0 0 18px;color:var(--muted)}.search input{font-size:14px;width:100%;border:0;outline:0!important;background:transparent;min-width:0;color:var(--ink)}.search:focus-within{outline:2px solid #3289b8}
 .group{margin:0 0 38px}.group-head{display:flex;align-items:center;gap:10px;margin:0 0 17px}.dot{width:11px;height:11px;border-radius:50%;background:var(--group)}.group h2{font-size:17px;color:var(--navy);margin:0}.number{color:var(--muted);font-size:14px;margin-left:4px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));gap:25px;align-items:start}
 .card-slot{width:100%;min-width:0}.flip-button{display:block;width:100%;aspect-ratio:400/440;position:relative;perspective:1100px;border:0;background:none;padding:0;border-radius:16px;text-align:left;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.flipper{position:relative;width:100%;height:100%;display:block;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.22,.77,.2,1);border-radius:16px;box-shadow:0 13px 28px #12324f26,0 2px 5px #12324f14}.flip-button.is-back .flipper{transform:rotateY(180deg)}.face{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:hidden;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden}.face svg{display:block;width:100%;height:100%}.back{transform:rotateY(180deg)}.card-slot .face-status{text-align:center;margin:12px 0 0;font-size:13px;color:var(--muted)}.card-slot .face-status strong{font-weight:700;color:var(--navy)}.help{font-size:14px;color:var(--muted);margin:0 0 22px;line-height:1.55}.empty{padding:44px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--muted);text-align:center}.empty h2{margin:0 0 8px;font-size:18px;color:var(--navy)}.empty p{margin:0}
 footer{max-width:1220px;margin:auto;padding:15px 36px 24px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
-@media(max-width:660px){.top{padding:15px 20px}main{padding:28px 20px 40px}.toolbar{flex-wrap:wrap}.search{width:100%}.cards{grid-template-columns:minmax(0,368px);justify-content:center}.heading h1{font-size:2.6rem}footer{padding:15px 20px}}@media(max-width:380px){.top{gap:8px}.brand{font-size:12px;letter-spacing:.04em}.brand-mark{width:32px;height:32px}.count{font-size:12px}.tab{padding:9px 10px}.heading h1{font-size:2.25rem}.cards{grid-template-columns:minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){.flipper{transition:none}}
+@media(max-width:660px){.top{padding:15px 20px}main{padding:28px 20px 40px}.toolbar{flex-wrap:wrap}.search{width:100%}.cards{grid-template-columns:minmax(0,368px);justify-content:center}.heading h1{font-size:2.6rem}footer{padding:15px 20px}}@media(max-width:380px){.top{gap:8px}.brand{font-size:12px;letter-spacing:.04em}.brand-mark{width:32px;height:32px}.count{font-size:12px}.heading h1{font-size:2.25rem}.cards{grid-template-columns:minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){.flipper{transition:none}}
 @font-face{font-family:Inter;src:url(./assets/fonts/inter-regular.ttf);font-display:swap;font-weight:400 500}@font-face{font-family:Inter;src:url(./assets/fonts/inter-bold.ttf);font-display:swap;font-weight:600 900}
 
 .pwa-tools{display:flex;align-items:center;gap:12px;justify-content:flex-end}
@@ -85,7 +85,6 @@ footer{max-width:1220px;margin:auto;padding:15px 36px 24px;color:var(--muted);fo
 :root{color-scheme:light;--surface:#fff;--surface-selected:#e4edf3;--input-border:#cad8e1;--focus:#3289b8;--outline:#d4e0e7;--dialog-text:#496275;--success:#53736a;--warning:#8a5122;--theme-button:#163d53;--theme-button-hover:#285a73;--theme-button-ink:#fff;--theme-shadow:0 5px 18px #112e4233}
 :root[data-theme="dark"]{color-scheme:dark;--navy:#e0edf7;--ink:#dce7ef;--muted:#a7bac8;--line:#354b5a;--bg:#111b24;--surface:#182632;--surface-selected:#274356;--input-border:#405565;--focus:#86c9f3;--outline:#405565;--dialog-text:#b7cad8;--success:#9dddc4;--warning:#ffc38d;--theme-button:#243e51;--theme-button-hover:#35566e;--theme-button-ink:#e0edf7;--theme-shadow:0 5px 18px #050a1066}
 header,.search,.empty,.pwa-install-dialog{background:var(--surface)}
-.tab[aria-selected=true]{background:var(--surface-selected)}
 .search{border-color:var(--input-border)}
 .search input::placeholder{color:var(--muted);opacity:1}
 button:focus-visible,input:focus-visible{outline-color:var(--focus)}
@@ -114,7 +113,7 @@ button:focus-visible,input:focus-visible{outline-color:var(--focus)}
 :root[data-theme="dark"] .theme-rays{opacity:1;transform:rotate(0deg) scale(1)}
 /* Animações de cor limitadas à interface externa aos cartões. */
 :root{--theme-duration:440ms;--icon-duration:560ms;--theme-ease:cubic-bezier(.22,.61,.36,1)}
-:is(body,header,.brand,.brand-mark,.count,.heading h1,.heading p,.toolbar,.tab,.search,.search svg,.search input,.group h2,.number,.face-status,.face-status strong,.help,.empty,.empty h2,footer,.pwa-status,.pwa-install-dialog,.pwa-install-dialog p){
+:is(body,header,.brand,.brand-mark,.count,.heading h1,.heading p,.toolbar,.section-nav,.section-link,.indicator,.search,.search svg,.search input,.group h2,.number,.face-status,.face-status strong,.help,.empty,.empty h2,footer,.pwa-status,.pwa-install-dialog,.pwa-install-dialog p){
   transition:background-color var(--theme-duration) var(--theme-ease),color var(--theme-duration) var(--theme-ease),border-color var(--theme-duration) var(--theme-ease),outline-color var(--theme-duration) var(--theme-ease);
 }
 .search input::placeholder{transition:color var(--theme-duration) var(--theme-ease)}
@@ -126,21 +125,29 @@ button:focus-visible,input:focus-visible{outline-color:var(--focus)}
 @media(max-width:660px){.top{padding-right:calc(72px + env(safe-area-inset-right,0px))}.theme-toggle{top:calc(10px + env(safe-area-inset-top,0px));right:calc(16px + env(safe-area-inset-right,0px));width:44px;height:44px}}
 @media(max-width:380px){.top .brand{gap:8px}.pwa-status{max-width:78px}}
 @media(prefers-reduced-motion:reduce){
-  :is(body,header,.brand,.brand-mark,.count,.heading h1,.heading p,.toolbar,.tab,.search,.search svg,.search input,.group h2,.number,.face-status,.face-status strong,.help,.empty,.empty h2,footer,.pwa-status,.pwa-install-dialog,.pwa-install-dialog p,.theme-toggle,.theme-disc,.theme-cutout,.theme-rays,.flipper){transition:none}
+  :is(body,header,.brand,.brand-mark,.count,.heading h1,.heading p,.toolbar,.section-nav,.section-link,.indicator,.search,.search svg,.search input,.group h2,.number,.face-status,.face-status strong,.help,.empty,.empty h2,footer,.pwa-status,.pwa-install-dialog,.pwa-install-dialog p,.theme-toggle,.theme-disc,.theme-cutout,.theme-rays,.flipper){transition:none}
   .search input::placeholder,.pwa-install-dialog::backdrop{transition:none}
 }
-/* Filtros das cartas de evento: controles separados dos títulos. */
-.chance-filters{display:flex;flex-wrap:wrap;gap:7px;margin:-10px 0 18px}
-.chance-filters[hidden]{display:none}
-.chance-filter{border:1px solid var(--line);border-radius:20px;padding:8px 14px;background:var(--surface);color:var(--muted);font-size:13px;font-weight:700;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color var(--theme-duration),color var(--theme-duration),border-color var(--theme-duration)}
-.chance-filter[aria-pressed=true]{color:var(--navy);background:var(--surface-selected);border-color:var(--input-border)}
-.chance-filter small{font-size:11px;font-weight:400}
+/* Navegação principal independente dos indicadores de cada seção. */
+.section-nav{background:var(--surface);border-bottom:1px solid var(--line)}
+.section-nav-inner{max-width:1220px;margin:auto;padding:0 36px;display:flex;gap:32px}
+.section-link{position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 2px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--muted);font-size:15px;font-weight:700;white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.section-link[aria-pressed=true]{color:var(--navy);border-bottom-color:var(--navy)}
+@media(hover:hover){.section-link:hover{color:var(--navy)}}
+.indicator-group{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.indicator-group[hidden]{display:none!important}
+.indicator{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:20px;min-height:38px;padding:8px 14px;background:var(--surface);color:var(--muted);font-size:13px;font-weight:700;white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.indicator[aria-pressed=true]{color:var(--navy);background:var(--surface-selected);border-color:var(--input-border)}
+.indicator small{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:660px){.section-nav-inner{padding:0 20px;gap:0}.section-link{flex:1;min-height:52px;font-size:14px;padding:0 6px}.indicator-group{width:100%;gap:6px}.toolbar{gap:12px}}
+@media(max-width:380px){.section-nav-inner{padding:0 16px}.indicator{padding:8px 10px;gap:5px;font-size:12px}}
+
 .chance-filter[data-chance=sorte][aria-pressed=true]{color:#24603b;background:#d9f0e2;border-color:#88bd9b}
 .chance-filter[data-chance=reves][aria-pressed=true]{color:#8b3545;background:#f9e1e5;border-color:#e2a3ad}
 :root[data-theme=dark] .chance-filter[data-chance=sorte][aria-pressed=true]{color:#a5edb9;background:#173d2c;border-color:#437957}
 :root[data-theme=dark] .chance-filter[data-chance=reves][aria-pressed=true]{color:#ffc1ca;background:#48212a;border-color:#9e4e5e}
 .chance-card .face-status{line-height:1.4}.chance-card .pending{color:var(--warning);font-size:12px;font-weight:600;display:block;margin-top:4px}
-@media(prefers-reduced-motion:reduce){.chance-filter{transition:none}}
+@media(prefers-reduced-motion:reduce){.section-nav,.section-link,.indicator{transition:none}}
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -165,14 +172,27 @@ button:focus-visible,input:focus-visible{outline-color:var(--focus)}
   </svg>
 </button>
 
+<nav class="section-nav" aria-label="Menu principal do catálogo">
+  <div class="section-nav-inner">
+    <button class="section-link" type="button" data-section="titles" aria-pressed="true">Títulos de posse</button>
+    <button class="section-link" type="button" data-section="chance" aria-pressed="false">Sorte-Revés</button>
+  </div>
+</nav>
 <main>
 <div class="heading"><h1 id="catalog-title">Títulos de posse</h1><p id="catalog-subtitle">22 propriedades · 8 grupos de cores · 6 companhias</p></div>
-<div class="toolbar"><div class="tabs" role="tablist" aria-label="Seções do catálogo"><button class="tab" role="tab" aria-selected="true" data-filter="all">Todos <small id="all-count">28</small></button><button class="tab" role="tab" aria-selected="false" data-filter="property">Propriedades <small id="property-count">22</small></button><button class="tab" role="tab" aria-selected="false" data-filter="company">Companhias <small id="company-count">6</small></button><button class="tab" role="tab" aria-selected="false" data-filter="chance">Sorte-Revés <small id="chance-count">32</small></button></div><label class="search"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Pesquisar título..." aria-label="Pesquisar título"></label></div>
-<div class="chance-filters" id="chance-filters" role="group" aria-label="Tipo de carta" hidden>
-<button class="chance-filter" type="button" data-chance="all" aria-pressed="true">Todas <small>32</small></button>
-<button class="chance-filter" type="button" data-chance="sorte" aria-pressed="false">Sorte <small>16</small></button>
-<button class="chance-filter" type="button" data-chance="reves" aria-pressed="false">Revés <small>15</small></button>
-<button class="chance-filter" type="button" data-chance="mista" aria-pressed="false">Mista <small>1</small></button>
+<div class="toolbar">
+  <div class="indicator-group" id="title-filters" role="group" aria-label="Indicadores dos títulos de posse">
+    <button class="indicator" type="button" data-filter="all" aria-pressed="true">Todos <small id="all-count">28</small></button>
+    <button class="indicator" type="button" data-filter="property" aria-pressed="false">Propriedades <small id="property-count">22</small></button>
+    <button class="indicator" type="button" data-filter="company" aria-pressed="false">Companhias <small id="company-count">6</small></button>
+  </div>
+  <div class="indicator-group" id="chance-filters" role="group" aria-label="Indicadores de Sorte-Revés" hidden>
+    <button class="indicator chance-filter" type="button" data-chance="all" aria-pressed="true">Todas <small>32</small></button>
+    <button class="indicator chance-filter" type="button" data-chance="sorte" aria-pressed="false">Sorte <small>16</small></button>
+    <button class="indicator chance-filter" type="button" data-chance="reves" aria-pressed="false">Revés <small>15</small></button>
+    <button class="indicator chance-filter" type="button" data-chance="mista" aria-pressed="false">Mista <small>1</small></button>
+  </div>
+  <label class="search"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Pesquisar título..." aria-label="Pesquisar título"></label>
 </div>
 <p class="help" id="help">Passe o mouse sobre uma carta para ver seu verso. Clique para mantê-lo aberto ou use Tab para virar a carta.</p>
 <div id="catalog"></div>
@@ -231,8 +251,11 @@ const data=[
 </script>
 <script src="./chance.js"></script>
 <script>
-const catalog=document.getElementById('catalog'), search=document.getElementById('search'),tabs=[...document.querySelectorAll('.tab')], hover=matchMedia('(hover:hover) and (pointer:fine)');
-let filter='all',chanceFilter='all';
+const catalog=document.getElementById('catalog'), search=document.getElementById('search'), hover=matchMedia('(hover:hover) and (pointer:fine)');
+let activeSection='titles',titleFilter='all',chanceFilter='all';
+const sectionLinks=[...document.querySelectorAll('.section-link')];
+const titleFilters=document.getElementById('title-filters');
+const titleButtons=[...titleFilters.querySelectorAll('button')];
 const chanceFilters=document.getElementById('chance-filters');
 const chanceButtons=[...chanceFilters.querySelectorAll('button')];
 const titleHelp=()=>hover.matches?'Passe o mouse sobre uma carta para ver seu verso. Clique para mantê-lo aberto ou use Tab para virar a carta.':'Toque em uma carta para alternar entre frente e verso.';
@@ -343,8 +366,10 @@ function renderChance(){
   catalog.append(section);
 }
 function syncSection(){
-  const isChance=filter==='chance';
+  const isChance=activeSection==='chance';
+  titleFilters.hidden=isChance;
   chanceFilters.hidden=!isChance;
+  sectionLinks.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.section===activeSection)));
   document.getElementById('catalog-title').textContent=isChance?'Sorte-Revés':'Títulos de posse';
   document.getElementById('catalog-subtitle').textContent=isChance?'32 cartas · 16 de sorte · 15 de revés · 1 mista':'22 propriedades · 8 grupos de cores · 6 companhias';
   search.placeholder=isChance?'Pesquisar carta...':'Pesquisar título...';
@@ -353,8 +378,8 @@ function syncSection(){
   document.getElementById('count').textContent=isChance?chanceData.length+' cartas':data.length+' títulos';
 }
 function render(){
-if(filter==='chance'){renderChance();return;}
-let q=norm(search.value),list=data.filter(d=>(filter==='all'||filter===d.class)&&(!q||norm(d.name+' '+d.group+' '+d.id+' '+(d.class==='property'?'propriedade':'companhia')).includes(q)));
+if(activeSection==='chance'){renderChance();return;}
+let q=norm(search.value),list=data.filter(d=>(titleFilter==='all'||titleFilter===d.class)&&(!q||norm(d.name+' '+d.group+' '+d.id+' '+(d.class==='property'?'propriedade':'companhia')).includes(q)));
 catalog.replaceChildren();
 if(!list.length){let empty=document.createElement('section');empty.className='empty';empty.innerHTML='<h2>Nenhum título encontrado</h2><p>Experimente pesquisar por nome, grupo ou número.</p>';catalog.append(empty);return}
 const groups=Map.groupBy?Map.groupBy(list,d=>d.group):list.reduce((m,d)=>(m.has(d.group)||m.set(d.group,[]),m.get(d.group).push(d),m),new Map());
@@ -364,9 +389,25 @@ section.innerHTML=`<div class="group-head"><span class="dot" aria-hidden="true">
 for(const d of items){const slot=document.createElement('article');slot.className='card-slot';slot.innerHTML=`<button class="flip-button" aria-pressed="false"><span class="flipper"><span class="face front">${frontSVG(d)}</span><span class="face back">${backSVG(d)}</span></span></button><p class="face-status"><strong>Frente</strong> · ${esc(d.name)}</p>`;section.querySelector('.cards').append(slot);bindCard(slot.querySelector('button'),d)}
 catalog.append(section)
 }}
-tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>{const previous=filter;filter=tab.dataset.filter;if((previous==='chance')!==(filter==='chance'))search.value='';syncSection();tabs.forEach(x=>x.setAttribute('aria-selected',String(x===tab)));render()});tab.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];next.focus();next.click()}})});search.addEventListener('input',render);
-chanceButtons.forEach(button=>button.addEventListener('click',()=>{chanceFilter=button.dataset.chance;chanceButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));renderChance()}));
-document.getElementById('chance-count').textContent=chanceData.length;
+// A navegação muda de seção; os indicadores mantêm seleções independentes.
+sectionLinks.forEach(button=>button.addEventListener('click',()=>{
+  if(activeSection===button.dataset.section)return;
+  activeSection=button.dataset.section;
+  search.value='';
+  syncSection();
+  render();
+}));
+titleButtons.forEach(button=>button.addEventListener('click',()=>{
+  titleFilter=button.dataset.filter;
+  titleButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  render();
+}));
+chanceButtons.forEach(button=>button.addEventListener('click',()=>{
+  chanceFilter=button.dataset.chance;
+  chanceButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  render();
+}));
+search.addEventListener('input',render);
 for(const button of chanceButtons){const type=button.dataset.chance;button.querySelector('small').textContent=chanceData.filter(d=>type==='all'||type===d.type).length;}
 syncSection();
 document.getElementById('all-count').textContent=data.length;
@@ -386,4 +427,5 @@ document.getElementById('company-count').textContent=data.filter(d=>d.class==='c
 </dialog>
 <script src="./pwa.js?v=3" defer></script>
 </body></html>
+
 

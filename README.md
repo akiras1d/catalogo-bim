@@ -12,6 +12,7 @@ Disponibilizar um catálogo interativo, responsivo e instalável como PWA, desti
 - 32 cartas Sorte-Revés: 16 de sorte, 15 de revés e 1 mista. 60 registros no total.
 - Propriedades agrupadas em oito categorias cromáticas.
 - Frente e verso de cada título, com animação de rotação horizontal (flip).
+- Menu principal independente, com Títulos de posse e Sorte-Revés. Cada seção possui indicadores clicáveis e busca próprios.
 - Pesquisa por nome, grupo ou número e filtros por classe; nas cartas de evento, busca também por situação e tipo.
 - Instalação no celular ou computador e consulta offline após a preparação do cache.
 
@@ -123,6 +124,7 @@ Os registros de evento ficam em `public/chance.js` (`chanceData`), ordenados por
 - **Companhias:** composição com estética financeira, identidade visual azul e destaque para a atividade econômica.
 - **Frente:** nome, número, grupo ou classe, ilustração e aquisição.
 - **Verso:** valores de aluguel e construções nas propriedades; cálculo dos lucros nas companhias; hipoteca e aquisição.
+- **Navegação:** menu principal em uma faixa separada sob o cabeçalho; os indicadores Todos (28), Propriedades (22) e Companhias (6) aparecem somente em Títulos de posse; as cartas de evento têm seus próprios indicadores. As seleções de categoria são independentes, e a busca é limpa ao trocar de seção.
 - **Sorte-Revés:** seção separada com filtros Todas, Sorte, Revés e Mista, ordenação numérica e maquete 3D WebP transparente por situação. Estética financeira com grade sutil, verde para sorte, vinho para revés e divisão cromática para a carta mista. O rodapé indica valor, ação imediata ou utilização e negociação. O verso informativo é exibido inicialmente para consulta rápida; toque, clique ou Enter alternam com a frente comum original do catálogo. Escape retorna às informações.
 - **Interação dos títulos:** animação de flip horizontal em CSS, com hover quando disponível, foco por teclado e clique/toque. A tecla Escape retorna o card à frente.
 - **PWA:** botão circular flutuante com ícone SVG no canto inferior direito. Oferece o prompt nativo quando disponível e instruções alternativas nos demais navegadores; fica oculto quando a aplicação está instalada em modo standalone.
@@ -196,7 +198,7 @@ Abra `http://127.0.0.1:8765/` no navegador. Evite abrir o HTML diretamente por `
 
 ## 8. Estratégia de cache e atualização
 
-O service worker atual utiliza o cache `catalogo-pessoal-bi-v7` e pré-armazena a página inicial, o manifesto, o script de instalação, os ícones, as imagens e as fontes locais.
+O service worker atual utiliza o cache `catalogo-pessoal-bi-v8` e pré-armazena a página inicial, o manifesto, o script de instalação, os ícones, as imagens e as fontes locais.
 
 - Navegação: tenta buscar a versão online e utiliza a página armazenada quando a rede não estiver disponível.
 - Recursos pré-cacheados: são servidos preferencialmente do cache.
@@ -226,4 +228,5 @@ Ao alterar conteúdo, estilos ou recursos, incrementar a versão em `sw.js`. Ao 
 - [ ] Atualizar este documento quando houver mudanças relevantes na arquitetura ou nas convenções.
 
 Este documento descreve a implementação atual e as decisões acordadas. Extensões futuras devem ser tratadas como propostas, não como funcionalidades já implementadas.
+
 

@@ -1,6 +1,6 @@
 /* Catálogo PWA: conteúdo estático com suporte offline. */
 const CACHE_PREFIX = 'catalogo-pessoal-bi-';
-const CACHE = CACHE_PREFIX + 'v7';
+const CACHE = CACHE_PREFIX + 'v8';
 const base = self.registration.scope;
 const assets = [
   './', './manifest.webmanifest', './pwa.js?v=3', './chance.js',
@@ -62,4 +62,5 @@ self.addEventListener('fetch', event => {
     event.respondWith(caches.open(CACHE).then(cache => cache.match(request).then(hit => hit || fetch(request))));
   }
 });
+
 
