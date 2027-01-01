@@ -1,6 +1,6 @@
-# Catálogo de títulos de posse
+# Catálogo Banco Imobiliário
 
-PWA pessoal com 22 propriedades e 6 companhias. Interface em HTML, CSS, SVG e JavaScript, sem dependências externas e sem banco de dados.
+PWA pessoal com 22 propriedades, 6 companhias e 32 cartas Sorte-Revés. Interface em HTML, CSS, SVG e JavaScript, sem dependências externas e sem banco de dados.
 
 ## Cloudflare Pages
 - Framework preset: None
@@ -25,3 +25,4 @@ A diretiva noindex desestimula indexação em buscadores, mas não é controle d
 6. Confirmar o deploy automático no endereço de produção https://catalogo-bim.pages.dev. Sincronizar `preview` com `main` sem criar ou apagar branches.
 
 Não instalar o PWA de Preview como se fosse o aplicativo de produção: cada origem possui seu próprio cache e instalação. O site de produção continua intocado durante a etapa de revisão.
+

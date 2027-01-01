@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Banco Imobiliário — Catálogo de títulos",
+  "name": "Banco Imobiliário — Catálogo",
   "short_name": "Banco Imobiliário",
-  "description": "Catálogo pessoal de títulos de posse: 22 propriedades e 6 companhias.",
+  "description": "Catálogo pessoal: 22 propriedades, 6 companhias e 32 cartas Sorte-Revés.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
@@ -31,3 +31,4 @@
     }
   ]
 }
+
