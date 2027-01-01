@@ -1,17 +1,18 @@
 # Catálogo BIM
 
-Repositório de arquivos, processos, imagens e guias de uso do catálogo pessoal de títulos de posse do jogo de tabuleiro **Banco Imobiliário**.
+Repositório de arquivos, processos, imagens e guias de uso do catálogo pessoal de títulos de posse e cartas de evento do jogo de tabuleiro **Banco Imobiliário**.
 
 Este README funciona como documento de contexto técnico do projeto (`context.md`): registra o propósito, as decisões de arquitetura, a estrutura do código e as convenções que devem ser preservadas em futuras implementações.
 
 ## 1. Objetivo
 
-Disponibilizar um catálogo interativo, responsivo e instalável como PWA, destinado à consulta dos títulos de posse do exemplar físico do usuário durante as partidas.
+Disponibilizar um catálogo interativo, responsivo e instalável como PWA, destinado à consulta dos títulos de posse e cartas Sorte-Revés do exemplar físico do usuário durante as partidas.
 
 - 28 títulos: 22 propriedades e 6 companhias.
+- 32 cartas Sorte-Revés: 16 de sorte, 15 de revés e 1 mista. 60 registros no total.
 - Propriedades agrupadas em oito categorias cromáticas.
 - Frente e verso de cada título, com animação de rotação horizontal (flip).
-- Pesquisa por nome, grupo ou número e filtros por classe.
+- Pesquisa por nome, grupo ou número e filtros por classe; nas cartas de evento, busca também por situação e tipo.
 - Instalação no celular ou computador e consulta offline após a preparação do cache.
 
 O projeto é um catálogo pessoal de referência, não uma implementação digital do jogo.
@@ -47,6 +48,8 @@ flowchart TD
   C --> F["pwa.js · instalação"]
   C --> G["sw.js · service worker"]
   D --> H["assets/art · WebP"]
+  D --> L["chance.js · cartas de evento"]
+  L --> M["assets/chance · WebP"]
   D --> I["assets/fonts · TTF"]
   E --> J["icons · PNG"]
   G --> K["Cache API · uso offline"]
@@ -62,12 +65,14 @@ catalogo-bim/
 ├── DEPLOY.md                 # Instruções de publicação
 └── public/                   # Raiz de publicação
     ├── index.html            # Interface, CSS, dados e lógica dos cards
+    ├── chance.js             # Dados e renderização SVG de Sorte-Revés
     ├── pwa.js                # Instalação e registro do service worker
     ├── sw.js                 # Cache, atualização e funcionamento offline
     ├── manifest.webmanifest  # Configuração do aplicativo
     ├── _headers              # Cabeçalhos HTTP para Cloudflare Pages
     ├── assets/
     │   ├── art/              # 14 ilustrações WebP
+    │   ├── chance/           # 32 maquetes WebP numeradas 01–32
     │   └── fonts/            # 5 arquivos de fonte TTF
     └── icons/                # PNG de 192 px, 512 px e 512 px maskable
 ```
@@ -102,13 +107,24 @@ Os registros estão definidos na constante `data` em `public/index.html`. As fun
 
 **Integridade dos dados:** utilizar as informações fornecidas pelo usuário, não inferir valores pelas relações usuais de outros jogos ou edições. O campo `uncertain` sinaliza informações que ainda exigem confirmação (por exemplo, o custo de uma casa na Av. do Contorno, cuja carta está danificada).
 
+### Cartas Sorte-Revés
+
+Os registros de evento ficam em `public/chance.js` (`chanceData`), ordenados por número original de 1 a 32. O identificador de uma carta de evento é independente dos títulos de posse. Os campos `type` (sorte, reves, mista), `kind` (money, strategic, action, mixed), `name`, `lines`, `value` (em milhares), `each`, `usage`, `negotiable`, `action` e `uncertain` representam as situações e regras resumidas para consulta.
+
+- As cartas 5 e 13 são benefícios estratégicos (negociável e não negociável, respectivamente).
+- As cartas 6 e 12 são ações imediatas, sem quantia monetária.
+- A carta 25 é mista: soma par dos dados da jogada rende $ 100.000; soma ímpar custa $ 100.000.
+- As cartas 2 e 4 rendem $ 50.000 de cada jogador.
+- Carta 20: $ 60.000 é o valor provisório adotado pelo usuário, ainda não confirmado; manter a indicação de pendência até a verificação.
+
 ## 6. Diretrizes de interface
 
 - **Propriedades:** identificação por faixa cromática, ilustração arquitetônica e destaque para o valor de aquisição.
 - **Companhias:** composição com estética financeira, identidade visual azul e destaque para a atividade econômica.
 - **Frente:** nome, número, grupo ou classe, ilustração e aquisição.
 - **Verso:** valores de aluguel e construções nas propriedades; cálculo dos lucros nas companhias; hipoteca e aquisição.
-- **Interação:** animação de flip horizontal em CSS, com hover quando disponível, foco por teclado e clique/toque. A tecla Escape retorna o card à frente.
+- **Sorte-Revés:** seção separada com filtros Todas, Sorte, Revés e Mista, ordenação numérica e maquete 3D WebP transparente por situação. Estética financeira com grade sutil, verde para sorte, vinho para revés e divisão cromática para a carta mista. O rodapé indica valor, ação imediata ou utilização e negociação. O verso informativo é exibido inicialmente para consulta rápida; toque, clique ou Enter alternam com a frente comum original do catálogo. Escape retorna às informações.
+- **Interação dos títulos:** animação de flip horizontal em CSS, com hover quando disponível, foco por teclado e clique/toque. A tecla Escape retorna o card à frente.
 - **PWA:** botão circular flutuante com ícone SVG no canto inferior direito. Oferece o prompt nativo quando disponível e instruções alternativas nos demais navegadores; fica oculto quando a aplicação está instalada em modo standalone.
 - **Tema:** botão circular flutuante no canto superior direito com sol/lua. O tema inicial segue a preferência do sistema; a escolha manual é persistida em `localStorage` (chave `catalogo-bim-theme`). A troca afeta a interface, não a paleta interna dos SVGs. As cores transitam em 440 ms; o ícone usa um disco SVG, máscara de eclipse e raios animados em 560 ms, com alternativa sem movimento quando o sistema solicita redução de animações.
 - **Toque nos cards:** o realce nativo do navegador é transparente (`-webkit-tap-highlight-color: transparent`); manter o contorno de `:focus-visible` para navegação por teclado.
@@ -180,7 +196,7 @@ Abra `http://127.0.0.1:8765/` no navegador. Evite abrir o HTML diretamente por `
 
 ## 8. Estratégia de cache e atualização
 
-O service worker atual utiliza o cache `catalogo-pessoal-bi-v6` e pré-armazena a página inicial, o manifesto, o script de instalação, os ícones, as imagens e as fontes locais.
+O service worker atual utiliza o cache `catalogo-pessoal-bi-v7` e pré-armazena a página inicial, o manifesto, o script de instalação, os ícones, as imagens e as fontes locais.
 
 - Navegação: tenta buscar a versão online e utiliza a página armazenada quando a rede não estiver disponível.
 - Recursos pré-cacheados: são servidos preferencialmente do cache.
@@ -201,7 +217,7 @@ Ao alterar conteúdo, estilos ou recursos, incrementar a versão em `sw.js`. Ao 
 
 - [ ] Ler este README e verificar a versão atual do código antes de alterar.
 - [ ] Preservar a identidade visual, a separação entre propriedades e companhias e os dados confirmados.
-- [ ] Verificar os 28 títulos (22 propriedades e 6 companhias), a busca e os filtros.
+- [ ] Verificar os 28 títulos (22 propriedades e 6 companhias), as 32 cartas Sorte-Revés, a busca, os filtros e a pendência da carta 20.
 - [ ] Testar frente e verso por clique, toque, hover e teclado; verificar a responsividade.
 - [ ] Conferir caminhos dos recursos, manifesto, ícones e atualização de cache.
 - [ ] Testar instalação, primeira abertura online e reabertura offline em navegador compatível.
@@ -210,3 +226,4 @@ Ao alterar conteúdo, estilos ou recursos, incrementar a versão em `sw.js`. Ao 
 - [ ] Atualizar este documento quando houver mudanças relevantes na arquitetura ou nas convenções.
 
 Este documento descreve a implementação atual e as decisões acordadas. Extensões futuras devem ser tratadas como propostas, não como funcionalidades já implementadas.
+

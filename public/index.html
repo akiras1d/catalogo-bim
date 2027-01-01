@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Catálogo pessoal de propriedades e companhias com títulos de posse vetoriais interativos.">
-<title>Catálogo de Títulos de Posse</title>
+<meta name="description" content="Catálogo pessoal de títulos de posse e cartas Sorte-Revés.">
+<title>Banco Imobiliário — Catálogo</title>
 <meta name="theme-color" content="#102e42">
 <script>
 (() => {
@@ -129,13 +129,25 @@ button:focus-visible,input:focus-visible{outline-color:var(--focus)}
   :is(body,header,.brand,.brand-mark,.count,.heading h1,.heading p,.toolbar,.tab,.search,.search svg,.search input,.group h2,.number,.face-status,.face-status strong,.help,.empty,.empty h2,footer,.pwa-status,.pwa-install-dialog,.pwa-install-dialog p,.theme-toggle,.theme-disc,.theme-cutout,.theme-rays,.flipper){transition:none}
   .search input::placeholder,.pwa-install-dialog::backdrop{transition:none}
 }
+/* Filtros das cartas de evento: controles separados dos títulos. */
+.chance-filters{display:flex;flex-wrap:wrap;gap:7px;margin:-10px 0 18px}
+.chance-filters[hidden]{display:none}
+.chance-filter{border:1px solid var(--line);border-radius:20px;padding:8px 14px;background:var(--surface);color:var(--muted);font-size:13px;font-weight:700;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color var(--theme-duration),color var(--theme-duration),border-color var(--theme-duration)}
+.chance-filter[aria-pressed=true]{color:var(--navy);background:var(--surface-selected);border-color:var(--input-border)}
+.chance-filter small{font-size:11px;font-weight:400}
+.chance-filter[data-chance=sorte][aria-pressed=true]{color:#24603b;background:#d9f0e2;border-color:#88bd9b}
+.chance-filter[data-chance=reves][aria-pressed=true]{color:#8b3545;background:#f9e1e5;border-color:#e2a3ad}
+:root[data-theme=dark] .chance-filter[data-chance=sorte][aria-pressed=true]{color:#a5edb9;background:#173d2c;border-color:#437957}
+:root[data-theme=dark] .chance-filter[data-chance=reves][aria-pressed=true]{color:#ffc1ca;background:#48212a;border-color:#9e4e5e}
+.chance-card .face-status{line-height:1.4}.chance-card .pending{color:var(--warning);font-size:12px;font-weight:600;display:block;margin-top:4px}
+@media(prefers-reduced-motion:reduce){.chance-filter{transition:none}}
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 </head>
 <body>
-<header><div class="top"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2 23h22M4 22V13l6-3v12M10 22V4l7-2v20M17 22V9l5 3v10M13 7v2m0 3v2m0 3v2"/></svg></span>BANCO IMOBILIÁRIO</div><div class="pwa-tools"><span class="count" id="count">28 de 28 títulos</span><span class="pwa-status" id="pwa-status" role="status" hidden></span></div></div></header>
+<header><div class="top"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2 23h22M4 22V13l6-3v12M10 22V4l7-2v20M17 22V9l5 3v10M13 7v2m0 3v2m0 3v2"/></svg></span>BANCO IMOBILIÁRIO</div><div class="pwa-tools"><span class="count" id="count">28 títulos</span><span class="pwa-status" id="pwa-status" role="status" hidden></span></div></div></header>
 <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Tema escuro" aria-pressed="false" title="Ativar tema escuro">
   <svg class="theme-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
     <defs>
@@ -154,11 +166,17 @@ button:focus-visible,input:focus-visible{outline-color:var(--focus)}
 </button>
 
 <main>
-<div class="heading"><h1>Títulos de posse</h1><p>22 propriedades · 8 grupos de cores · 6 companhias</p></div>
-<div class="toolbar"><div class="tabs" role="tablist" aria-label="Classe de investimento"><button class="tab" role="tab" aria-selected="true" data-filter="all">Todos <small id="all-count">28</small></button><button class="tab" role="tab" aria-selected="false" data-filter="property">Propriedades <small id="property-count">22</small></button><button class="tab" role="tab" aria-selected="false" data-filter="company">Companhias <small id="company-count">6</small></button></div><label class="search"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Pesquisar título..." aria-label="Pesquisar título"></label></div>
+<div class="heading"><h1 id="catalog-title">Títulos de posse</h1><p id="catalog-subtitle">22 propriedades · 8 grupos de cores · 6 companhias</p></div>
+<div class="toolbar"><div class="tabs" role="tablist" aria-label="Seções do catálogo"><button class="tab" role="tab" aria-selected="true" data-filter="all">Todos <small id="all-count">28</small></button><button class="tab" role="tab" aria-selected="false" data-filter="property">Propriedades <small id="property-count">22</small></button><button class="tab" role="tab" aria-selected="false" data-filter="company">Companhias <small id="company-count">6</small></button><button class="tab" role="tab" aria-selected="false" data-filter="chance">Sorte-Revés <small id="chance-count">32</small></button></div><label class="search"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Pesquisar título..." aria-label="Pesquisar título"></label></div>
+<div class="chance-filters" id="chance-filters" role="group" aria-label="Tipo de carta" hidden>
+<button class="chance-filter" type="button" data-chance="all" aria-pressed="true">Todas <small>32</small></button>
+<button class="chance-filter" type="button" data-chance="sorte" aria-pressed="false">Sorte <small>16</small></button>
+<button class="chance-filter" type="button" data-chance="reves" aria-pressed="false">Revés <small>15</small></button>
+<button class="chance-filter" type="button" data-chance="mista" aria-pressed="false">Mista <small>1</small></button>
+</div>
 <p class="help" id="help">Passe o mouse sobre uma carta para ver seu verso. Clique para mantê-lo aberto ou use Tab para virar a carta.</p>
 <div id="catalog"></div>
-</main><footer>Catálogo pessoal · Dados dos títulos do seu exemplar</footer>
+</main><footer>Catálogo pessoal · Dados das cartas do seu exemplar</footer>
 <script>
 const ART_DATA = {"agua":"./assets/art/agua.webp","avenida":"./assets/art/avenida.webp","carbono":"./assets/art/carbono.webp","energia":"./assets/art/energia.webp","igreja":"./assets/art/igreja.webp","jardim":"./assets/art/jardim.webp","mineracao":"./assets/art/mineracao.webp","petroleo":"./assets/art/petroleo.webp","ponte":"./assets/art/ponte.webp","pontocom":"./assets/art/pontocom.webp","praia":"./assets/art/praia.webp","residencial":"./assets/art/residencial.webp","rua":"./assets/art/rua.webp","viaduto":"./assets/art/viaduto.webp"};
 // Transcrição dos títulos do exemplar do usuário. Valores em milhares da moeda do jogo.
@@ -211,9 +229,13 @@ const data=[
 ];
 
 </script>
+<script src="./chance.js"></script>
 <script>
 const catalog=document.getElementById('catalog'), search=document.getElementById('search'),tabs=[...document.querySelectorAll('.tab')], hover=matchMedia('(hover:hover) and (pointer:fine)');
-let filter='all';if(!hover.matches)document.getElementById('help').textContent='Toque em uma carta para alternar entre frente e verso.';
+let filter='all',chanceFilter='all';
+const chanceFilters=document.getElementById('chance-filters');
+const chanceButtons=[...chanceFilters.querySelectorAll('button')];
+const titleHelp=()=>hover.matches?'Passe o mouse sobre uma carta para ver seu verso. Clique para mantê-lo aberto ou use Tab para virar a carta.':'Toque em uma carta para alternar entre frente e verso.';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const money=n=>'$ '+(n*1000).toLocaleString('pt-BR');
@@ -305,7 +327,33 @@ button.addEventListener('click',()=>{if(pinned){pinned=false;setBack(false)}else
 button.addEventListener('keydown',e=>{if(e.key==='Escape'){pinned=false;setBack(false)}});
 setBack(false);
 }
+function renderChance(){
+  let q=norm(search.value);
+  const list=chanceData.filter(d=>(chanceFilter==='all'||d.type===chanceFilter)&&(!q||(/^\d{1,2}$/.test(q)?Number(q)===d.id:norm([d.name,chanceNum(d),d.id,chanceLabel(d),d.lines.join(' '),chanceAction(d),d.uncertain?'provisorio a confirmar':''].join(' ')).includes(q))));
+  catalog.replaceChildren();
+  if(!list.length){catalog.innerHTML='<section class="empty"><h2>Nenhuma carta encontrada</h2><p>Experimente pesquisar por número, situação ou tipo.</p></section>';return;}
+  const section=document.createElement('section');section.className='group';
+  section.innerHTML=`<div class="group-head" style="--group:#65859e"><span class="dot" aria-hidden="true"></span><h2>${chanceFilter==='all'?'Cartas de Sorte-Revés':chanceTypes[chanceFilter].label}</h2><span class="number">${list.length} ${list.length===1?'carta':'cartas'}</span></div><div class="cards"></div>`;
+  const grid=section.querySelector('.cards');
+  for(const d of list){
+    const slot=document.createElement('article');slot.className='card-slot chance-card';
+    slot.innerHTML=`<button class="flip-button" type="button" aria-pressed="false"><span class="flipper"><span class="face front">${chanceFace(d)}</span><span class="face back">${chanceFace(d,true)}</span></span></button><p class="face-status"><strong>Verso</strong> · Nº ${chanceNum(d)} · ${esc(d.name)}${d.uncertain?'<span class="pending">Valor provisório — confirmação pendente</span>':''}</p>`;
+    grid.append(slot);bindChanceCard(slot.querySelector('button'),d);
+  }
+  catalog.append(section);
+}
+function syncSection(){
+  const isChance=filter==='chance';
+  chanceFilters.hidden=!isChance;
+  document.getElementById('catalog-title').textContent=isChance?'Sorte-Revés':'Títulos de posse';
+  document.getElementById('catalog-subtitle').textContent=isChance?'32 cartas · 16 de sorte · 15 de revés · 1 mista':'22 propriedades · 8 grupos de cores · 6 companhias';
+  search.placeholder=isChance?'Pesquisar carta...':'Pesquisar título...';
+  search.setAttribute('aria-label',isChance?'Pesquisar carta':'Pesquisar título');
+  document.getElementById('help').textContent=isChance?'As situações aparecem diretamente para facilitar a consulta. Toque ou clique para ver a frente da carta.':titleHelp();
+  document.getElementById('count').textContent=isChance?chanceData.length+' cartas':data.length+' títulos';
+}
 function render(){
+if(filter==='chance'){renderChance();return;}
 let q=norm(search.value),list=data.filter(d=>(filter==='all'||filter===d.class)&&(!q||norm(d.name+' '+d.group+' '+d.id+' '+(d.class==='property'?'propriedade':'companhia')).includes(q)));
 catalog.replaceChildren();
 if(!list.length){let empty=document.createElement('section');empty.className='empty';empty.innerHTML='<h2>Nenhum título encontrado</h2><p>Experimente pesquisar por nome, grupo ou número.</p>';catalog.append(empty);return}
@@ -316,8 +364,11 @@ section.innerHTML=`<div class="group-head"><span class="dot" aria-hidden="true">
 for(const d of items){const slot=document.createElement('article');slot.className='card-slot';slot.innerHTML=`<button class="flip-button" aria-pressed="false"><span class="flipper"><span class="face front">${frontSVG(d)}</span><span class="face back">${backSVG(d)}</span></span></button><p class="face-status"><strong>Frente</strong> · ${esc(d.name)}</p>`;section.querySelector('.cards').append(slot);bindCard(slot.querySelector('button'),d)}
 catalog.append(section)
 }}
-tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>{filter=tab.dataset.filter;tabs.forEach(x=>x.setAttribute('aria-selected',String(x===tab)));render()});tab.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];next.focus();next.click()}})});search.addEventListener('input',render);
-document.getElementById('count').textContent=data.length+' títulos';
+tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>{const previous=filter;filter=tab.dataset.filter;if((previous==='chance')!==(filter==='chance'))search.value='';syncSection();tabs.forEach(x=>x.setAttribute('aria-selected',String(x===tab)));render()});tab.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];next.focus();next.click()}})});search.addEventListener('input',render);
+chanceButtons.forEach(button=>button.addEventListener('click',()=>{chanceFilter=button.dataset.chance;chanceButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));renderChance()}));
+document.getElementById('chance-count').textContent=chanceData.length;
+for(const button of chanceButtons){const type=button.dataset.chance;button.querySelector('small').textContent=chanceData.filter(d=>type==='all'||type===d.type).length;}
+syncSection();
 document.getElementById('all-count').textContent=data.length;
 document.getElementById('property-count').textContent=data.filter(d=>d.class==='property').length;
 document.getElementById('company-count').textContent=data.filter(d=>d.class==='company').length;render();
@@ -335,3 +386,4 @@ document.getElementById('company-count').textContent=data.filter(d=>d.class==='c
 </dialog>
 <script src="./pwa.js?v=3" defer></script>
 </body></html>
+

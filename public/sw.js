@@ -1,9 +1,9 @@
 /* Catálogo PWA: conteúdo estático com suporte offline. */
 const CACHE_PREFIX = 'catalogo-pessoal-bi-';
-const CACHE = CACHE_PREFIX + 'v6';
+const CACHE = CACHE_PREFIX + 'v7';
 const base = self.registration.scope;
 const assets = [
-  './', './manifest.webmanifest', './pwa.js?v=3',
+  './', './manifest.webmanifest', './pwa.js?v=3', './chance.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
   './assets/fonts/space-regular.ttf',
   './assets/fonts/space-bold.ttf',
@@ -23,7 +23,8 @@ const assets = [
   './assets/art/praia.webp',
   './assets/art/residencial.webp',
   './assets/art/rua.webp',
-  './assets/art/viaduto.webp'
+  './assets/art/viaduto.webp',
+  ...Array.from({length:32}, (_, i) => './assets/chance/'+String(i+1).padStart(2,'0')+'.webp')
 ].map(path => new URL(path, base).href);
 const shell = new URL('./', base).href;
 
@@ -61,3 +62,4 @@ self.addEventListener('fetch', event => {
     event.respondWith(caches.open(CACHE).then(cache => cache.match(request).then(hit => hit || fetch(request))));
   }
 });
+
